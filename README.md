@@ -4,6 +4,14 @@
 
 Moving wallpapers for the Mac: your own videos, videos from places that you connect, or scenes that your Mac draws live. Free, open source, and without an account.
 
+<img src="docs/pictures/library.png" alt="The library: scenes and videos side by side, with search and filters">
+
+| One wallpaper for the desktop, another for the Lock Screen | Making a wallpaper from your own video |
+|---|---|
+| <img src="docs/pictures/my-screens.png" alt="My Screens: the desktop and the Lock Screen side by side, each with a button to change it"> | <img src="docs/pictures/creator.png" alt="The Creator: a video with handles for trimming, and settings for the loop, the speed and the shape"> |
+
+The scenes in the first row of the library come with the app. The other wallpapers are only examples.
+
 ## What it does
 
 - **Plays videos behind your desktop icons**, on every display and every Space, without a gap when they start over.

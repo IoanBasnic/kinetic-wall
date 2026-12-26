@@ -64,7 +64,7 @@ xcodebuild test -project KineticWall.xcodeproj -scheme KineticWall -destination 
 - A connector is a type that conforms to `Connector` and has a case in `Service`. The names of these cases are stored and must never change. `docs/CONNECTORS.md` explains how to add one. Read the terms of a service first.
 - Keys are only in the keychain, all in one entry, and only `Connections` reads them. Never log or store an address that can contain a key or a signature.
 - `Downloads` brings files into the library, and `Browser` holds what was found in a connector. Both live longer than their pages.
-- The tour and the info button of each page share their words, in `Guide.swift`. Change them when a page changes.
+- The tour and the info button of each page share their words, in `Guide.swift`. Change them when a page changes, and the pictures in `docs/pictures` when it looks different. They show a pretend library, never a real one.
 - On the Mac, a page that opens in a `NavigationStack` covers everything around the stack. What belongs on every page goes into each of them, see `withActivityBar` in `MainWindow`.
 - A player never plays a sound track, not even a muted one. Muted sound still keeps the Mac from going to sleep.
 - A wallpaper is a video or a scene. `WallpaperRenderers` picks the renderer by the file name. The raw values of `WallpaperScene` are stored in libraries and must never change.

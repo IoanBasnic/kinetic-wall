@@ -214,6 +214,7 @@ Measured on the M5 on battery. The export uses `AVAssetReader` and `AVAssetWrite
 
 **Driving the app from inside (for tests), in addition to Phases 3 and 4:**
 - A window with only two points at the edge of the screen counts as visible and plays its videos, and ScreenCaptureKit photographs all of it.
+- macOS moves a window with a title bar back onto the screen when it first appears. Overriding `constrainFrameRect(_:to:)` prevents that (Ran). The pictures in the README were taken this way: the real main window with a pretend library, photographed through `SCShareableContent.currentProcess`.
 - An Objective-C exception inside a Swift task, for example from calling a method that a view doesn't have, is caught by AppKit. The task never continues, and the app crashes later in an unrelated `assumeIsolated`. The system log has the exception: search for `NSInvalidArgumentException`.
 
 ## Animated and interactive scenes (Phase 6)
