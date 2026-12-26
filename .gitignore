@@ -1,0 +1,54 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode: personal state and build output
+xcuserdata/
+DerivedData/
+build/
+.build/
+*.app
+*.dSYM
+*.profraw
+*.trace
+*.xcarchive
+*.xcresult
+
+# Finished disk images
+/dist/
+*.dmg
+
+# Videos: the tests make their own, and nobody's wallpapers belong here.
+# If one really does: git add -f
+/TestMedia/
+*.m4v
+*.mov
+*.mp4
+
+# Left behind by SQLite next to a stored library
+*.store-shm
+*.store-wal
+
+# Keys, certificates and passwords
+.env
+.env.*
+*.cer
+*.key
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+*.provisionprofile
+
+# Logs and crash reports: they can contain names and folders of a person
+*.crash
+*.ips
+*.log
+
+# Personal settings of editors and tools
+.claude/settings.local.json
+.claude/worktrees/
+.idea/
+.vscode/
+*.swp
+CLAUDE.local.md
