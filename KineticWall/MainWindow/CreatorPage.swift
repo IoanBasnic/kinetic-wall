@@ -42,6 +42,8 @@ struct CreatorPage: View {
 
 private struct EditorView: View {
     let editor: VideoEditor
+    /// SwiftUI can make this page twice. The preview, which both then share, has to tell them apart.
+    @State private var page = UUID()
 
     var body: some View {
         HStack(spacing: 0) {
@@ -57,9 +59,9 @@ private struct EditorView: View {
             EditorForm(editor: editor).frame(width: 300)
         }
         .disabled(editor.progress != nil)
-        .onAppear { editor.preview.show(editor.edit) }
+        .onAppear { editor.preview.appear(on: page, with: editor.edit) }
         .onChange(of: editor.edit) { editor.preview.show(editor.edit) }
-        .onDisappear(perform: editor.preview.stop)
+        .onDisappear { editor.preview.disappear(from: page) }
         .task { await editor.preview.loadFilmstrip() }
     }
 }

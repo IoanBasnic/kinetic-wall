@@ -107,7 +107,7 @@ final class PhotoWindow: NSWindow {
     return try await work()
 }
 
-@MainActor func photograph(_ window: PhotoWindow, _ name: String, isDark: Bool, wait: Double, onceVisible: () -> Void = {}) async {
+@MainActor func photograph(_ window: PhotoWindow, _ name: String, isDark: Bool, wait: Double) async {
     window.appearance = NSAppearance(named: isDark ? .darkAqua : .aqua)
     window.isReleasedWhenClosed = false
     window.ignoresMouseEvents = true
@@ -122,7 +122,6 @@ final class PhotoWindow: NSWindow {
     window.setFrameOrigin(CGPoint(x: edge, y: 40))
     guard window.frame.minX == edge else { fail("macOS has moved the window for “\(name)”") }
     window.alphaValue = 1
-    onceVisible()
     await pause(wait * 0.7)
     // Otherwise the first text field looks as if somebody was typing.
     window.makeFirstResponder(nil)
@@ -224,19 +223,16 @@ final class PhotoWindow: NSWindow {
     }
 
     /// The whole window of the app.
-    ///
-    /// - Parameter start: The page that is open at first. The Creator shows no preview if the window begins with it.
     func window(
-        _ name: String, width: Double = 1100, height: Double = 700, isDark: Bool, wait: Double = 1.4, _ page: Page, _ path: [Destination] = [],
-        comingFrom start: Page? = nil
+        _ name: String, width: Double = 1100, height: Double = 700, isDark: Bool, wait: Double = 1.4, _ page: Page, _ path: [Destination] = []
     ) async {
-        navigation.page = start ?? page
+        navigation.page = page
         navigation.path = path
         let window = PhotoWindow(contentRect: CGRect(x: 0, y: 0, width: width, height: height), styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
         window.toolbarStyle = .unified
         window.contentViewController = NSHostingController(rootView: around(MainWindow()))
         window.setContentSize(CGSize(width: width, height: height))
-        await photograph(window, name, isDark: isDark, wait: wait) { [navigation] in navigation.page = page }
+        await photograph(window, name, isDark: isDark, wait: wait)
     }
 }
 
@@ -326,7 +322,7 @@ final class PhotoWindow: NSWindow {
     await studio.window("window-discover-day", isDark: false, wait: 2, .discover)
     await navigation.edit(evening, for: nil)
     navigation.editor?.edit = editor.edit
-    await studio.window("window-creator-day", isDark: false, wait: 3.4, .creator, comingFrom: .library)
+    await studio.window("window-creator-day", isDark: false, wait: 3.4, .creator)
     desktop.set(day.choice)
     await studio.window("window-playlist-day", isDark: false, .playlists, [.playlist(day)])
     await studio.window("window-playlists-night", isDark: true, .playlists)
@@ -336,7 +332,7 @@ final class PhotoWindow: NSWindow {
     // The page has thrown its preview away when it was closed.
     await navigation.edit(evening, for: nil)
     navigation.editor?.edit = editor.edit
-    await studio.window("window-creator-night", isDark: true, wait: 3.4, .creator, comingFrom: .library)
+    await studio.window("window-creator-night", isDark: true, wait: 3.4, .creator)
     await studio.window("window-discover-night", isDark: true, wait: 2.6, .discover)
     await studio.window("window-details-night", height: 672, isDark: true, wait: 2, .library, [.wallpaper(studio["Night Rain"])])
     desktop.use(studio["Northern Lights"], for: .desktop, studio.lockScreen)

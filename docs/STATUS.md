@@ -3,6 +3,7 @@
 Last updated: 2026-12-28
 
 **Now:** version 1.0, the first public version. Published on GitHub on 2026-12-26, with the DMG as a release.
+**Not in the download yet:** the Creator now shows its preview also in a window that is made while a video is already open. The app never does that by itself, so this alone needs no new version.
 **Next step:** the owner tries two different wallpapers, the first manual check in [Phase 15](ROADMAP.md#phase-15-desktop-and-lock-screen-in-one-place). After that, there is no plan until new ideas come.
 
 ## Phases
@@ -29,7 +30,6 @@ Last updated: 2026-12-28
 ## Known issues
 
 - **Videos longer than 10 minutes** can skip one frame each time they start over. Shorter ones are repeated inside one timeline, which avoids that.
-- **The Creator's preview can stay empty.** If a video is open there, and the window is closed and opened again, only the filmstrip appears. Going to another page and back brings the preview back. Found on 2026-12-28 with a stand-in for the window, and seen in a log: SwiftUI makes the page twice when the window opens. The first one disappears after the second has appeared, and `onDisappear` stops the preview that both share.
 - **The Creator makes normal videos out of HDR ones.** Very bright parts lose their extra brightness, which would dazzle on a desktop anyway.
 - **Quitting stops an export and downloads,** after a question. Nothing unfinished stays in the library, but they have to be started again.
 - **The same scene on two displays** runs independently on each, so it costs twice as much. Videos share one player.

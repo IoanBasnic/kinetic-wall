@@ -41,3 +41,33 @@ extension OnScreen {
         }
     }
 }
+
+/// The page in the real main window, which stays away from the screen.
+@MainActor
+struct CreatorInMainWindowTests {
+    /// SwiftUI then makes the page twice. The first one disappears after the second one has appeared, and once took the
+    /// preview along.
+    @Test func theWindowCanOpenWithAVideo() async throws {
+        let mac = try PretendMac(displays: [.pretend("A", slot: 0)]), navigation = Navigation(defaults: TemporaryDefaults())
+        let connections = Connections(defaults: TemporaryDefaults(), keychain: PretendKeychain().keychain, web: PretendWeb { _ in .init() }.web)
+        await navigation.edit(try await mac.temporary.clip("one.mov"), for: nil)
+        let preview = try #require(navigation.editor?.preview)
+        // With “Reduce motion”, it would wait for the user.
+        if !preview.isPlaying { preview.togglePlayback() }
+
+        let window = VisibleWindow(size: CGSize(width: 1100, height: 720), styleMask: [.titled, .closable, .resizable, .fullSizeContentView])
+        window.contentViewController = NSHostingController(rootView: MainWindow()
+            .environment(navigation)
+            .environment(connections)
+            .environment(Downloads(library: mac.temporary.library, connections: connections))
+            .environment(LockScreen.pretend())
+            .desktop(mac.desktop))
+        defer { window.contentViewController = nil }
+        window.layoutIfNeeded()
+        try await eventually("The page shows the video and its pictures") { preview.time > 0 && !preview.filmstrip.isEmpty }
+        #expect(preview.view.window === window)
+
+        navigation.page = .library
+        try await eventually("Everything is freed with the page") { preview.view.subviews.isEmpty && preview.filmstrip.isEmpty }
+    }
+}

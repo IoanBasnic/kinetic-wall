@@ -179,3 +179,68 @@ struct EditPreviewPictureTests {
         }
     }
 }
+
+/// Several pages can show the same preview, because SwiftUI sometimes makes a page twice.
+@MainActor
+struct EditPreviewPageTests {
+    private let edit = VideoEdit(start: 0, end: 2)
+
+    private func withPreview(_ body: (EditPreview) async throws -> Void) async throws {
+        let file = try await Clips.url(for: TestVideo(size: CGSize(width: 320, height: 180), frameCount: 60))
+        defer { try? FileManager.default.removeItem(at: file) }
+        let preview = EditPreview(file: file, details: try await VideoFile.details(of: file), startsPlaying: true)
+        let window = VisibleWindow(size: CGSize(width: 320, height: 180))
+        window.contentView = preview.view
+        defer { preview.stop(); window.close() }
+        try await body(preview)
+    }
+
+    private func isFreed(_ preview: EditPreview) -> Bool {
+        preview.view.subviews.isEmpty && preview.filmstrip.isEmpty && preview.time == 0
+    }
+
+    /// The order in which SwiftUI calls them when a window opens with a video.
+    @Test func thePageBeforeCannotStopIt() async throws {
+        let first = UUID(), second = UUID()
+        try await withPreview { preview in
+            preview.appear(on: first, with: edit)
+            preview.appear(on: second, with: edit)
+            preview.disappear(from: first)
+            try await eventually("It plays on the second page") { preview.time > 0 }
+            await preview.loadFilmstrip(count: 4)
+
+            preview.disappear(from: second)
+            #expect(isFreed(preview), "Nobody sees it any more")
+        }
+    }
+
+    /// Also if the first page goes when the video is playing already.
+    @Test func itGoesOnWithoutInterruption() async throws {
+        let first = UUID(), second = UUID()
+        try await withPreview { preview in
+            preview.appear(on: first, with: edit)
+            try await eventually("It plays") { preview.time > 0 }
+            await preview.loadFilmstrip(count: 4)
+            let player = try #require(preview.view.subviews.first)
+            preview.appear(on: second, with: edit)
+            preview.disappear(from: first)
+            #expect(preview.view.subviews == [player] && preview.filmstrip.count == 4)
+
+            preview.disappear(from: second)
+            #expect(isFreed(preview))
+        }
+    }
+
+    /// SwiftUI keeps the page of a closed window, and shows the same one again.
+    @Test func thePageCanComeBack() async throws {
+        let page = UUID()
+        try await withPreview { preview in
+            for _ in 0..<2 {
+                preview.appear(on: page, with: edit)
+                try await eventually("It plays") { preview.time > 0 }
+                preview.disappear(from: page)
+                #expect(isFreed(preview))
+            }
+        }
+    }
+}

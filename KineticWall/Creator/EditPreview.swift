@@ -16,6 +16,8 @@ final class EditPreview {
     @ObservationIgnored private let file: URL
     @ObservationIgnored private let details: VideoFile.Details
 
+    /// The page that has appeared last. Only this one can stop the preview.
+    @ObservationIgnored private var page: UUID?
     @ObservationIgnored private var player: AVPlayer?
     @ObservationIgnored private var timeObserver: Any?
     @ObservationIgnored private var endObserver: NotificationObserver?
@@ -48,6 +50,24 @@ final class EditPreview {
     }
 
     isolated deinit { stop() }
+
+    // MARK: - Pages
+
+    /// Plays an edit on a page that has just appeared.
+    ///
+    /// - Parameter page: Tells the page apart from others that show the same preview.
+    func appear(on page: UUID, with edit: VideoEdit) {
+        self.page = page
+        show(edit)
+    }
+
+    /// Stops when a page is gone, unless another one has taken its place.
+    ///
+    /// When the main window gets its content, SwiftUI makes the page twice. The first one disappears only after the
+    /// second one has appeared.
+    func disappear(from page: UUID) {
+        if page == self.page { stop() }
+    }
 
     // MARK: - Playing
 
