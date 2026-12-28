@@ -302,6 +302,16 @@ Requested on 2026-12-26: choosing a wallpaper for the Lock Screen should be as e
 - [x] 15.4 A guide for the one step in System Settings, which notices by itself when it is done
 - [x] 15.5 After an update, the app asks once whether it may refresh the Lock Screen
 
+### Phase 16: The README as a product page
+
+Requested on 2026-12-28, with the owner's own instructions: short and true sentences, one world for all pictures, and the real interface instead of mockups.
+
+- [x] 16.1 Every sentence checked against the code and the measurements
+- [x] 16.2 One place in the mountains for all pictures, from sunrise to night. Drawn in code
+- [x] 16.3 The real interface with a pretend library, at four times its size
+- [x] 16.4 `./Scripts/pictures/make.sh` makes all pictures again
+- [x] 16.5 The owner has seen the page. It is published together with the tools for its pictures
+
 ### Manual checks
 
 1. **Two different wallpapers:** under "My Screens", choose another one for the Lock Screen, and lock the Mac with ⌃⌘Q. Then turn on "Use the same wallpaper for both", and lock again.

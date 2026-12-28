@@ -155,3 +155,4 @@ Short explanations for a web developer. New concepts are added in the phase wher
 | App translocation | macOS runs a downloaded app from a random place until the user has moved it | `AppInfo.isOnDiskImage` |
 | Derived value | `computed` in Vue: as long as nobody sets the Lock Screen, it is derived from the desktop | `lockScreenWallpaper(on:)` in `Desktop` |
 | Symbols, stripping | Source maps inside the bundle: they help with crash reports, but they also show your folders. Stripping removes them | `Scripts/make-dmg.sh` |
+| Backing scale factor | `devicePixelRatio`: how many pixels one point has | `Scripts/pictures/interface.swift` |

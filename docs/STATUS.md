@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-26
+Last updated: 2026-12-28
 
 **Now:** version 1.0, the first public version. Published on GitHub on 2026-12-26, with the DMG as a release.
 **Next step:** the owner tries two different wallpapers, the first manual check in [Phase 15](ROADMAP.md#phase-15-desktop-and-lock-screen-in-one-place). After that, there is no plan until new ideas come.
@@ -24,10 +24,12 @@ Last updated: 2026-12-26
 | 13. Installing | Done on 2026-12-26 |
 | 14. Publishing | Done on 2026-12-26 |
 | 15. Desktop and Lock Screen in one place | Done on 2026-12-26 |
+| 16. The README as a product page | Done on 2026-12-28 |
 
 ## Known issues
 
 - **Videos longer than 10 minutes** can skip one frame each time they start over. Shorter ones are repeated inside one timeline, which avoids that.
+- **The Creator's preview can stay empty.** If a video is open there, and the window is closed and opened again, only the filmstrip appears. Going to another page and back brings the preview back. Found on 2026-12-28 with a stand-in for the window, and seen in a log: SwiftUI makes the page twice when the window opens. The first one disappears after the second has appeared, and `onDisappear` stops the preview that both share.
 - **The Creator makes normal videos out of HDR ones.** Very bright parts lose their extra brightness, which would dazzle on a desktop anyway.
 - **Quitting stops an export and downloads,** after a question. Nothing unfinished stays in the library, but they have to be started again.
 - **The same scene on two displays** runs independently on each, so it costs twice as much. Videos share one player.
@@ -107,6 +109,7 @@ Last updated: 2026-12-26
 | 2026-12-26 | "Set Desktop", "Set Lock Screen" and "Set Both", as people know it from the iPhone. "Set Desktop" leaves the Lock Screen as it is. The page "My Screens" has a switch that keeps both the same, also when the desktop changes by itself | Applied in version 1.0 |
 | 2026-12-26 | After an update, the app asks once whether it may restart the wallpaper service. It never does so by itself | Applied in version 1.0 |
 | 2026-12-26 | Git ignores keys, logs, crash reports, videos and the personal settings of tools, for everyone who works on the project. A video that really belongs in the repo needs `git add -f` | **Requested by the owner** |
+| 2026-12-28 | The README is a small product page with drawn landscapes through one day and the real interface in front of them. It replaces the three screenshots. The tools for the pictures are public too | **Decided by the owner** |
 | 2026-12-26 | The project is on GitHub. The DMG is attached to a release there, not stored with the code | **Decided by the owner** |
 | 2026-12-26 | The public history starts with version 1.0. What came before stays private, because it contains the owner's e-mail address. Public commits name only the owner, who is responsible for the code, with the private address that GitHub gives to each account | **Decided by the owner** |
 | 2026-12-26 | Release builds don't measure test coverage, and the DMG has no entries for debuggers, because they contain the folders of the person who built it. The names of functions stay in for crash reports | Applied in version 1.0 |

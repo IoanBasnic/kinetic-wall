@@ -1,0 +1,14 @@
+[
+  { "title": "First Light",       "hour": 6.6,  "seed": 7,  "mood": "calm",      "seconds": 24, "flip": true },
+  { "title": "Morning Fog",       "hour": 7.3,  "seed": 42, "mood": "dreamy",    "seconds": 18, "fog": 1 },
+  { "title": "Quiet Lake",        "hour": 9.2,  "seed": 64, "mood": "calm",      "seconds": 32 },
+  { "title": "Clear Noon",        "hour": 12.5, "seed": 23, "mood": "cheerful",  "seconds": 20 },
+  { "title": "Long Shadows",      "hour": 15.8, "seed": 31, "mood": "focused",   "seconds": 27 },
+  { "title": "Golden Hour",       "hour": 17.5, "seed": 7,  "mood": "cozy",      "seconds": 30 },
+  { "title": "Last Light",        "hour": 18.6, "seed": 52, "mood": "calm",      "seconds": 22 },
+  { "title": "Violet Evening",    "hour": 19.5, "seed": 77, "mood": "dreamy",    "seconds": 25 },
+  { "title": "Blue Hour",         "hour": 20.5, "seed": 11, "mood": "calm",      "seconds": 21 },
+  { "title": "Cabin at Night",    "hour": 22.4, "seed": 7,  "mood": "cozy",      "seconds": 40 },
+  { "title": "Northern Lights",   "hour": 1.5,  "seed": 23, "mood": "dreamy",    "seconds": 36, "aurora": 1 },
+  { "title": "Before Sunrise",    "hour": 5.0,  "seed": 31, "mood": "dark",      "seconds": 28 }
+]

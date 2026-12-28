@@ -48,6 +48,7 @@ xcodebuild test -project KineticWall.xcodeproj -scheme KineticWall -destination 
 - Limit a run with `-only-testing:KineticWallTests/OnScreen/WallpaperEngineTests`. A single test needs its parentheses: `…/WallpaperEngineTests/name()`. The full suite takes about 90 seconds.
 - `PlaybackTests` and `LockScreenSurfacesTests` record the screen and measure timing. They are skipped on a locked or sleeping Mac, and no other test run may record at the same time.
 - With a full-screen app in front, nine tests of the suite `OnScreen` fail, because nobody can see their windows. Leave them out with `-skip-testing:KineticWallTests/OnScreen`, and run them later.
+- `./Scripts/pictures/make.sh` makes the pictures of the README and takes about three minutes. It needs Google Chrome and Node. With `WORK=<a scratch folder>`, one step can be repeated: `landscapes`, `interface` or `scenes`.
 - `./Scripts/make-test-videos.sh` writes two numbered 4K clips to `TestMedia/` (ignored by git).
 - Never try things out in the owner's real library. Debug builds take another one: `open -n <path>/KineticWall.app --args -libraryFolder /tmp/trial -videos '("/path/a.mov", "/path/b.mov")'`. `-videos` adds the clips and shows the first one. Copy them out of Desktop first, or macOS asks the owner for permission.
 - `-libraryFolder` does not separate the settings. The identifier `test.kineticwall.trial` does.
@@ -64,7 +65,7 @@ xcodebuild test -project KineticWall.xcodeproj -scheme KineticWall -destination 
 - A connector is a type that conforms to `Connector` and has a case in `Service`. The names of these cases are stored and must never change. `docs/CONNECTORS.md` explains how to add one. Read the terms of a service first.
 - Keys are only in the keychain, all in one entry, and only `Connections` reads them. Never log or store an address that can contain a key or a signature.
 - `Downloads` brings files into the library, and `Browser` holds what was found in a connector. Both live longer than their pages.
-- The tour and the info button of each page share their words, in `Guide.swift`. Change them when a page changes, and the pictures in `docs/pictures` when it looks different. They show a pretend library, never a real one.
+- The tour and the info button of each page share their words, in `Guide.swift`. Change them when a page changes, and the pictures of the README when it looks different: `./Scripts/pictures/make.sh` makes all of them again, with a pretend library and never with a real one.
 - On the Mac, a page that opens in a `NavigationStack` covers everything around the stack. What belongs on every page goes into each of them, see `withActivityBar` in `MainWindow`.
 - A player never plays a sound track, not even a muted one. Muted sound still keeps the Mac from going to sleep.
 - A wallpaper is a video or a scene. `WallpaperRenderers` picks the renderer by the file name. The raw values of `WallpaperScene` are stored in libraries and must never change.

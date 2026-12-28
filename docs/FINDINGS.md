@@ -214,7 +214,10 @@ Measured on the M5 on battery. The export uses `AVAssetReader` and `AVAssetWrite
 
 **Driving the app from inside (for tests), in addition to Phases 3 and 4:**
 - A window with only two points at the edge of the screen counts as visible and plays its videos, and ScreenCaptureKit photographs all of it.
-- macOS moves a window with a title bar back onto the screen when it first appears. Overriding `constrainFrameRect(_:to:)` prevents that (Ran). The pictures in the README were taken this way: the real main window with a pretend library, photographed through `SCShareableContent.currentProcess`.
+- macOS moves a window with a title bar back onto the screen when it first appears. Overriding `constrainFrameRect(_:to:)` prevents that (Ran). The pictures in the README are taken this way: the real interface with a pretend library, photographed through `SCShareableContent.currentProcess`.
+- A window whose `backingScaleFactor` is overridden with 4, with a view in it that has `.scaleEffect(2)`, is photographed at four times its size and stays sharp (Ran). `cacheDisplay` into a larger bitmap and `scaleEffect` alone only enlarge finished pixels.
+- Now and then ScreenCaptureKit refuses to take a picture (error -3811) and does it a moment later (Ran). `interface.swift` tries again.
+- A headless Chrome only paints the page in front. Others wait forever for `requestAnimationFrame` and screenshots. And a `canvas` can turn black while many large ones are drawn, so `landscape.js` checks each one (Ran).
 - An Objective-C exception inside a Swift task, for example from calling a method that a view doesn't have, is caught by AppKit. The task never continues, and the app crashes later in an unrelated `assumeIsolated`. The system log has the exception: search for `NSInvalidArgumentException`.
 
 ## Animated and interactive scenes (Phase 6)
